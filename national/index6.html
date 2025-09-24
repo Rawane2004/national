@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎉 مبروك 🎉</title>
+
+  <!-- خط وأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/4a2f1a6f9d.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --green:#006c35;
+      --light-green:#2ecc71;
+      --blue:#3498db;
+      --pink:#e056fd;
+      --card:#fff;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Tajawal",sans-serif;direction:rtl}
+
+    body{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:center;
+      background:#fff;
+      color:#222;
+      text-align:center;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .container{
+      z-index:2;
+      max-width:750px;
+      margin:auto;
+      padding:60px 25px 70px;
+      background:#fff;
+      border-radius:22px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    h1{
+      font-size:clamp(28px,6vw,46px);
+      font-weight:800;
+      color:var(--green);
+      margin-bottom:15px;
+      animation: fadeInDown 1.6s ease;
+    }
+    @keyframes fadeInDown{
+      from{opacity:0;transform:translateY(-30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    p{
+      font-size:clamp(16px,4vw,22px);
+      color:#444;
+      line-height:1.8;
+      margin-bottom:35px;
+      animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    .btn{
+      background:linear-gradient(90deg,var(--green),var(--light-green));
+      color:#fff;
+      padding:14px 32px;
+      font-size:18px;
+      font-weight:800;
+      border:none;
+      border-radius:50px;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+      transition:all .3s ease;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .btn:hover{
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* confetti */
+    .confetti{
+      position:absolute;
+      width:6px;
+      height:12px;
+      top:-20px;
+      opacity:0.7;
+      animation: fall linear forwards;
+      z-index:1;
+      border-radius:2px;
+    }
+    @keyframes fall{
+      to{transform:translateY(110vh) rotate(360deg);}
+    }
+
+    /* Footer */
+    .footer{
+      width:100%;
+      background:#f9f9f9;
+      padding:18px;
+      border-top:4px solid var(--green);
+      box-shadow:0 -3px 8px rgba(0,0,0,0.05);
+      text-align:center;
+      color:#111;
+      z-index:3;
+    }
+    .footer .socials a{
+      margin:0 8px;
+      color:var(--green);
+      font-size:20px;
+      transition:0.3s;
+    }
+    .footer .socials a:hover{
+      color:var(--blue);
+      transform:scale(1.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎊 مبروك! أنهيت التحدي 🎊</h1>
+    <p>
+      كل عام ووطني الغالي بخير 🌟<br>
+      هذه الصفحة صممت خصيصًا لتكون امتدادًا لرحلتك الجميلة.<br>
+      نتمنى لك المزيد من النجاح والفوز 🌿
+    </p>
+    <a href="index.html" class="btn"><i class="fa-solid fa-house"></i> العودة للرئيسية</a>
+  </div>
+
+  <footer class="footer">
+    <div>مصممة الموقع: روان علي القرني</div>
+    <div class="socials" style="margin-top:8px">
+      <a href="https://www.linkedin.com/in/rawan-alqrni-05672833b" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://x.com/_8d6c?s=11" target="_blank"><i class="fa-brands fa-square-x-twitter"></i></a>
+      <a href="mailto:444018279@stu.bu.edu.sa"><i class="fa-solid fa-envelope"></i></a>
+      <a href="tel:+966534906295"><i class="fa-solid fa-phone"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // قصاصات ورق ملونة وجذابة
+    const colors=["#006c35","#2ecc71","#3498db","#e056fd"];
+    for(let i=0;i<40;i++){
+      const conf=document.createElement("div");
+      conf.className="confetti";
+      conf.style.left=Math.random()*100+"%";
+      conf.style.background=colors[Math.floor(Math.random()*colors.length)];
+      conf.style.animationDuration=(Math.random()*5+6)+"s";
+      conf.style.transform=`rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(conf);
+    }
+  </script>
+
+</body>
+</html>

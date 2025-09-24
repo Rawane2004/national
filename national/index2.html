@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>اللغز الأول</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="https://kit.fontawesome.com/4a2f1a6f9d.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+<style>
+:root{--green:#006c35;--accent:#00994c;--bg:#f4fff6;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Tajawal",sans-serif}
+body{background:linear-gradient(135deg,#f9fff9 0%,#e8f5e9 100%);color:#111;padding:16px;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+.header{background:var(--card);padding:16px;border-bottom:5px solid var(--green);border-radius:0 0 14px 14px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,0.06)}
+.header h1{color:var(--green)}
+.card{background:var(--card);max-width:640px;margin:18px auto;padding:18px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,0.06);text-align:center}
+.hint{font-size:16px;color:#333;margin-bottom:12px;line-height:1.6}
+.controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.btn{background:var(--green);color:#fff;padding:12px 18px;border-radius:999px;border:none;cursor:pointer;font-weight:700;min-width:180px}
+.btn:hover{background:var(--accent)}
+#reader{width:100%;max-width:420px;margin:14px auto;display:none}
+.questionBox{margin-top:12px;text-align:center}
+.qtext{font-weight:700;margin-bottom:10px}
+.inputAnswer{padding:10px;border-radius:10px;border:1px solid #ddd;width:90%;max-width:360px}
+.reveal{margin-top:12px;padding:12px;border-radius:10px;background:#f0fff4;color:green;font-weight:700}
+.footer{background:var(--card);padding:18px;border-top:4px solid var(--green);border-radius:18px 18px 0 0;margin-top:18px;box-shadow:0 -3px 8px rgba(0,0,0,0.05);text-align:center}
+.footer .socials a{margin:0 8px;color:var(--green);font-size:20px}@media(max-width:520px){.btn{min-width:140px;padding:10px 14px}}
+</style>
+</head>
+<body>
+  <header class="header"><h1>🔎لنجد الكنز</h1></header>
+
+  <main class="card">
+    <h2>تلميح المكان</h2>
+    <p class="hint">📍 ابحث عن الباركود الأول في المكان الذي يجتمع فيه محبو التقنية — مختبرات أو نادي التقنية أو ركن الحاسوب.</p>
+
+    <div class="controls">
+      <button class="btn" id="startBtn">📷 امسح الباركود</button>
+      <button class="btn" id="stopBtn" style="display:none;background:#bdbdbd">⛔ إيقاف المسح</button>
+    </div>
+
+    <div id="reader"></div>
+
+    <!-- بعد القراءة سيُعرض السؤال هنا -->
+    <div id="questionArea" class="questionBox" style="display:none">
+      <div class="qtext" id="qtext"></div>
+      <input id="answerInput" class="inputAnswer" placeholder="اكتب إجابتك هنا" />
+      <div style="margin-top:10px">
+        <button class="btn" id="checkBtn">تحقق</button>
+      </div>
+      <div id="revealBox" style="display:none" class="reveal"></div>
+    </div>
+
+    <div id="message" style="margin-top:12px;color:#b33;font-weight:600"></div>
+  </main>
+
+ <footer class="footer">
+    <div>مصممة الموقع: روان علي القرني</div>
+    <div class="socials" style="margin-top:8px">
+      <a href="https://www.linkedin.com/in/rawan-alqrni-05672833b" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://x.com/_8d6c?s=11" target="_blank"><i class="fa-brands fa-square-x-twitter"></i></a>
+      <a href="mailto:444018279@stu.bu.edu.sa"><i class="fa-solid fa-envelope"></i></a>
+      <a href="tel:+966534906295"><i class="fa-solid fa-phone"></i></a>
+    </div>
+  </footer>
+
+<script>
+let html5QrCode;
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+const readerDiv = document.getElementById('reader');
+const questionArea = document.getElementById('questionArea');
+const qtext = document.getElementById('qtext');
+const answerInput = document.getElementById('answerInput');
+const checkBtn = document.getElementById('checkBtn');
+const revealBox = document.getElementById('revealBox');
+const message = document.getElementById('message');
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, function(m) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+
+startBtn.addEventListener('click', async ()=> {
+  message.innerText = '';
+  readerDiv.style.display = 'block';
+  startBtn.style.display = 'none'; stopBtn.style.display = 'inline-block';
+  html5QrCode = new Html5Qrcode("reader");
+  try {
+    await html5QrCode.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: Math.min(window.innerWidth - 40, 300) },
+      qrCodeMessage => {
+        // توقيف المسح فوراً لمعالجة المحتوى
+        html5QrCode.stop().catch(()=>{});
+        stopBtn.style.display = 'none';
+        readerDiv.style.display = 'none';
+
+        // المحتوى الذي قُرئ
+        const content = qrCodeMessage.trim();
+
+        // دالة بسيطة لتحديد إن المحتوى على شكل رابط/مسار
+        const isAbsoluteUrl = /^(https?:\/\/|\/\/)/i.test(content);
+        const isLikelyPathOrFile = /(^\/)|(\.html$)|(\.[a-z]{2,4}$)/i.test(content) || /^[^:\s]+\.[^.\s]{2,}$/i.test(content);
+
+        try {
+          if (isAbsoluteUrl) {
+            // رابط كامل -> ننتقل له
+            window.location.href = content;
+            return;
+          }
+
+          if (isLikelyPathOrFile) {
+            // مسار نسبي مثل index3.html أو ملف -> ننتقل بنفس النافذة
+            window.location.href = content;
+            return;
+          }
+
+          // خلاف ذلك: عرض النص في تبويب جديد (آمن)
+          const newWin = window.open('', '_blank');
+          if (newWin) {
+            newWin.document.open();
+            newWin.document.write(
+              `<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>محتوى الباركود</title>` +
+              `<style>body{font-family: Tajawal, sans-serif;padding:20px;background:#fff;color:#111}pre{white-space:pre-wrap;word-break:break-word;font-size:16px}</style></head><body>` +
+              `<h2>محتوى الباركود</h2><pre>${escapeHtml(content)}</pre>` +
+              `</body></html>`
+            );
+            newWin.document.close();
+          } else {
+            // إن منع المتصفح فتح تبويب جديد -> عرض داخل الصفحة الحالية كرسالة
+            message.style.color = '#083';
+            message.innerText = content;
+          }
+        } catch (err) {
+          // أي خطأ احتياطي: نظهر رسالة
+          message.innerText = 'حدث خطأ أثناء فتح المحتوى، جربي مرة ثانية.';
+          console.error(err);
+        }
+      },
+      errorMessage => {
+        // تجاهل أخطاء المسح المتكررة
+      }
+    );
+  } catch(err) {
+    message.innerText = 'فشل في فتح الكاميرا. تأكدي من منح المتصفح صلاحية الكاميرا أو جرّبي على هاتف محمول/سيرفر.';
+    startBtn.style.display = 'inline-block'; stopBtn.style.display = 'none';
+  }
+});
+
+stopBtn.addEventListener('click', ()=>{
+  if(html5QrCode){
+    html5QrCode.stop().catch(()=>{});
+  }
+  readerDiv.style.display = 'none';
+  startBtn.style.display = 'inline-block';
+  stopBtn.style.display = 'none';
+});
+
+checkBtn.addEventListener('click', ()=>{
+  const given = answerInput.value.trim();
+  const correct = (questionArea.dataset.correct || '').trim();
+  const secret = (questionArea.dataset.secret || '').trim();
+  if(!given){ alert('اكتب إجابتك أولاً'); return; }
+  if(!correct){
+    alert('لا يوجد سؤال مفعل حالياً');
+    return;
+  }
+  if(given.toLowerCase() === correct.toLowerCase()){
+    revealBox.style.display = 'block';
+    revealBox.innerHTML = `🎉 إجابة صحيحة! كلمة السر: <strong style="color:var(--green)">${secret}</strong><br><br><a href="puzzle2.html" style="text-decoration:none"><button class="btn" style="background:var(--green);margin-top:8px">➡️ انتقل للغز الثاني</button></a>`;
+  } else {
+    alert('إجابة غير صحيحة، حاول مرة أخرى.');
+  }
+});
+</script>
+</body>
+</html>
